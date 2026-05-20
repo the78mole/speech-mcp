@@ -10,7 +10,6 @@ import HistoryPage from "./components/HistoryPage";
 import InteractionLab from "./components/InteractionLab";
 import SemanticSearch from "./components/SemanticSearch";
 import ServiceLinkage from "./components/ServiceLinkage";
-import SettingsPage from "./components/SettingsPage";
 import { SpeechToText } from "./components/SpeechToText";
 import ToolsPage from "./components/ToolsPage";
 import VoiceChat from "./components/VoiceChat";

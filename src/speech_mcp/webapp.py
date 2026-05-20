@@ -21,4 +21,5 @@ if __name__ == "__main__":
     app.mount("/mcp", mcp_app)
 
     port = int(os.getenv("SPEECH_MCP_PORT", "10909"))
-    uvicorn.run(app, host="127.0.0.1", port=port)
+    host = os.getenv("SPEECH_MCP_HOST", "127.0.0.1")
+    uvicorn.run(app, host=host, port=port)

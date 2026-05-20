@@ -1,0 +1,39 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: speech-mcp-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SPEECH_MCP_HOST: "0.0.0.0"
+      SPEECH_MCP_PORT: "10909"
+    ports:
+      - "10909:10909"
+    volumes:
+      # LanceDB-Index persistent halten
+      - lancedb_data:/app/data/lancedb
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:10909/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: speech-mcp-frontend
+    restart: unless-stopped
+    ports:
+      - "10908:10908"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  lancedb_data:

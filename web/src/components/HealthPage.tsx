@@ -43,8 +43,8 @@ const HealthPage: React.FC = () => {
     </div>
   );
 
-  const providers = health?.providers || {};
-  const tokens = health?.tokens || {};
+  const providers = health?.providers ?? { hume: false, elevenlabs: false, gemini: false, windows: false };
+  const tokens = health?.tokens ?? { google_api_key: false, hume_api_key: false, hume_config_id: false, elevenlabs_api_key: false };
 
   return (
     <div className="max-w-4xl mx-auto">

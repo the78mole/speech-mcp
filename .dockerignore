@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.log
+*.bak
+*.tmp
+
+# Frontend-Artefakte (werden im web/Dockerfile gebaut)
+web/node_modules/
+web/dist/
+
+# Entwicklungs-Scratch
+scratch/
+
+# IDE
+.vscode/
+.idea/
+
+# Git
+.git/
